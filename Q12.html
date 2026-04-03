@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    STUDENT NAME : <input type="text" name="" id="data" /> <br />
+    <button type="submit" id="b1">SUBMIT</button>
+    <ul id="ul">
+      <li>anjali</li>
+      <li>disha</li>
+      <li>pranali</li>
+    </ul>
+
+    <script>
+      const b1 = document.getElementById("b1");
+      b1.addEventListener("click", () => {
+        const data = document.getElementById("data").value;
+        const ul = document.getElementById("ul");
+        const li = document.createElement("li");
+
+        li.textContent = data;
+        ul.append(li);
+
+        localStorage.setItem("li", li);
+      });
+    </script>
+  </body>
+</html>

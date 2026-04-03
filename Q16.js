@@ -1,0 +1,25 @@
+"use strict";
+class Person {
+}
+class Student extends Person {
+    getDetails() {
+        return "get student details";
+    }
+    getRole() {
+        return "get student role";
+    }
+}
+class Teacher extends Person {
+    getDetails() {
+        return "get teacher details";
+    }
+    getRole() {
+        return "get teacher role";
+    }
+}
+const s = new Student();
+console.log(s.getDetails());
+console.log(s.getRole());
+const t = new Teacher();
+console.log(t.getDetails());
+console.log(t.getRole());

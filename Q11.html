@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>REGISTRATION FORM</h1>
+    name : <input type="text" name="" id="name" /><br />
+    <br />
+    email : <input type="text" name="" id="email" /><br />
+    <br />
+    password : <input type="text" name="" id="pass" /><br />
+    <br />
+
+    <button type="submit" id="b1">submit</button>
+    <script>
+      const b1 = document.getElementById("b1");
+      b1.addEventListener("click", () => {
+        const name = document.getElementById("name").value;
+        const nameReg = /^[A-Za-z]+$/;
+
+        const email = document.getElementById("email").value;
+        const emailReg = /[^\s@]+@[^\s@]+\.[^\s@]+/;
+
+        const password = document.getElementById("pass").value;
+        const passReg = /(?=.*[A-Z])(?=.*[a-z])(?=.*{8,})/;
+
+        if (!nameReg.test(name)) {
+          alert("invalid name");
+        }
+        if (!emailReg.test(email)) {
+          alert("invalid email");
+        }
+        if (!passReg.test(password)) {
+          alert("invalid password");
+        } else {
+          alert("submitted successfully");
+        }
+        localStorage.setItem("password",password)
+        localStorage.setItem("email",email)
+        localStorage.setItem("name",name)
+      });
+    </script>
+  </body>
+</html>

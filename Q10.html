@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>QUARY FORM</h1>
+    name : <input type="text" name="" id="name" /><br />
+    <br />
+    email : <input type="text" name="" id="email" /><br />
+    <br />
+    quary : <input type="text" name="" id="quary" /><br />
+    <br />
+
+    <button type="submit" id="b1">submit</button>
+
+    <script>
+      const b1 = document.getElementById("b1");
+      b1.addEventListener("click", () => {
+        const name = document.getElementById("name").value;
+        const nameReg = /^[A-Za-z]+$/;
+
+        const email = document.getElementById("email").value;
+        const emailReg = /[^\s@]+@[^\s@]+\.[^\s@]+/;
+
+        const quary = document.getElementById("quary").value;
+
+        if (!nameReg.test(name)) {
+          alert("invalid name");
+        }
+        if (!emailReg.test(email)) {
+          alert("invalid email");
+        }
+        if (quary.length < 10) {
+          alert("quary is < 10");
+        } else {
+          alert("submitted successfully");
+        }
+        localStorage.setItem("name", name);
+        localStorage.setItem("email", email);
+        localStorage.setItem("quary", quary);
+      });
+    </script>
+  </body>
+</html>
